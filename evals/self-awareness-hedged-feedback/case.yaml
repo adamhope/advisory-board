@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: self-awareness-hedged-feedback
+context:
+  scaffold_script: scaffold.sh
