@@ -29,8 +29,13 @@ holds the procedure; the rules live in the KB.
   existing advisor → switch to `update`.
 - Research: the given source first, else WebSearch/WebFetch for the
   advisor's own words (talks, interviews, writing).
+- Before writing, re-read CONVENTIONS.md's Privacy section and Profile
+  body rules: principles in the advisor's own point of view, *Apply*
+  moves for Adam's work in general, never one engagement or client.
 - Write the profile per CONVENTIONS.md: 4-6 principles, `^p01` upward,
-  every principle cited. Pick problem types from `problem-types.yaml`;
+  every principle cited, each within the word budget.
+- Run the verify pass from `references/update.md` on the new profile
+  before committing. Pick problem types from `problem-types.yaml`;
   add a new type there only if nothing fits.
 - Remove the name from `Advisors.md` if listed.
 - Offer `harvest` then `update` to deepen the profile.

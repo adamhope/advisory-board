@@ -47,11 +47,16 @@ to Google. `H=<skill-dir>/scripts/harvest.py`.
    advisor isn't a speaker, and add wrong-person or reupload ids to
    `harvest-exclude.yaml` with a `# why` comment so they never return.
    Zero found: report it, create no folder.
-2. **One Gemini chat per video, one tab total.** Start each chat with
+2. **Prove the loop on one video first.** Run steps 4-7 end to end on a
+   single video and check the saved file before starting a queue. Screen
+   scale changes between sessions, so locate the Copy button with `find`
+   (or confirm its position with one screenshot) rather than reusing old
+   coordinates.
+3. **One Gemini chat per video, one tab total.** Start each chat with
    the in-app sidebar "New chat" link (real click). Parallel tabs or
    reloading gemini.google.com trigger a reCAPTCHA only Adam can tick,
    and once flagged any reload retriggers it.
-3. **Prompt:** `python3 -I $H prompt <URL> --who "<Name>"` prints the
+4. **Prompt:** `python3 -I $H prompt <URL> --who "<Name>"` prints the
    exact text, the same one the API route uses. Insert it with
    `document.execCommand('insertText')` on the contenteditable, then a
    real Return keypress.
@@ -60,24 +65,34 @@ to Google. `H=<skill-dir>/scripts/harvest.py`.
      and asking for one hour at a time makes it worse, not better
      (tested). Synthesise long videos with the API route instead, which
      reads the video itself in hour-long segments.
-4. **Wait** until the response stops changing and no Stop button shows;
+5. **Wait** until the response stops changing and no Stop button shows;
    keep each JS call under ~40 s. If Gemini offers two responses to
    compare, pick the longer one with a real click.
-5. **Save:** real click on the response's Copy button (programmatic
+6. **Save:** real click on the response's Copy button (programmatic
    `.click()` doesn't reach the clipboard, and JS output truncates near
    1k chars), then immediately `python3 -I $H paste raw/ <video_id>
 `. It refuses an unchanged or too-short clipboard (anything
    else on the machine can overwrite it), flags text that lacks the
    video id or admits partial access, and reports the `ATTRIBUTION`
    line. On a refusal, reopen that chat from the sidebar and copy again.
-6. **Inaccessible video:** retry once in a new chat. Still failing: list
-   its id under `--failed` in step 7.
-7. **Write notes:** `python3 -I $H notes <Slug> meta.json raw/
+7. **Inaccessible video:** retry once in a new chat. Still failing: list
+   its id under `--failed` in step 8.
+8. **Write notes:** `python3 -I $H notes <Slug> meta.json raw/
    [--failed id,id]`. It strips the `ATTRIBUTION` line into the note's
    `attribution` field, marks thin syntheses `gemini-partial`, writes
    failed ones frontmatter-only, and appends sources inside the
    profile's frontmatter. Then `kb.py build` and `validate`. Close the
    tab you opened.
+
+## Article route (blogs and essays)
+
+For an advisor's own published writing (blog posts, essays), fetch each
+text and write a `synthesis: claude` note per CONVENTIONS.md: `type:
+article`, the post's real title, URL and publish date, `attribution:
+clear` when the advisor is the sole author, a structured synthesis
+(argument, claims, a few exact short quotes, examples), never the full
+text. Skip posts already noted and posts mostly by someone else. Append
+each to the profile's `sources:`; then `update` as usual.
 
 ## Notes on attribution
 

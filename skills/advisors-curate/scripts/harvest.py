@@ -401,6 +401,8 @@ def paste(raw_dir, vid, part=None):
     flags = [] if vid in text else ["video id not in text: check it is the right chat"]
     if re.search(r"partial|truncat|incomplete|unable to|cannot (watch|access)", text[:1500], re.I):
         flags.append("synthesis mentions partial access near the top")
+    if re.search(r"different (person|speaker|individual)|not the (same|tech|author|well-known)|another person (named|called)", text, re.I):
+        flags.append("synthesis doubts the speaker is the advisor: check, and add to harvest-exclude.yaml if not")
     print(f"saved {name}: {len(text)} chars, attribution {attr or 'missing'}" + "".join(f"; FLAG {f}" for f in flags))
     return 0
 

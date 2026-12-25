@@ -15,6 +15,12 @@ claude plugin eval ~/Workspaces/Personal/advisor-skills --scaffold --ablation no
 claude plugin eval ~/Workspaces/Personal/advisor-skills --scaffold --case 'planning-*' --runs 3
 ```
 
+Writing graders: keep each `names-flaw` criterion to the single core flaw
+in one plain sentence, in the grader file's body (not frontmatter).
+Judges fail answers that miss any part of a multi-part criterion, even
+good ones. `positioning-hours` still gets split judge votes on a correct
+review; treat one failing vote there as noise and read the answer.
+
 `--ablation none` skips the no-plugin baseline arm, halving cost. Results
 land in `evals/results/` (gitignored). If routing changes on purpose (new
 advisor, new problem type), update that case's `routes-advisor.md`.
