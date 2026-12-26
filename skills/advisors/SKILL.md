@@ -1,6 +1,6 @@
 ---
 name: advisors
-description: Use when Adam wants feedback on something he's written (an email, doc, deck, plan) from his advisors, or asks what an advisor would say about a situation — answers grounded in the documented principles in his advisor knowledge base, not generic advice.
+description: Use when the user wants feedback on something they've written (an email, doc, deck, plan) from their advisors, or asks what an advisor would say about a situation — answers grounded in the documented principles in their advisor knowledge base, not generic advice.
 ---
 
 # Advisors
@@ -26,7 +26,7 @@ No mode given: content to critique is a review, a question is an ask.
 1. **Pick advisors from the manifest alone.** Named ones (match `name`,
    active only), else judge the problem type(s) from `problem_types` in
    the manifest and pick the 1-3 best-fit active advisors, preferring
-   primary over secondary. Say who and why in one line so Adam can
+   primary over secondary. Say who and why in one line so the user can
    redirect.
 2. **Load each picked profile** (`$KB/<path>`). Nothing else by default.
 3. **`--deep` only:** after choosing which principle IDs you will cite,

@@ -1,7 +1,7 @@
 {
   "name": "advisor-skills",
-  "version": "0.2.0",
-  "description": "Query and curate Adam's advisor knowledge base: critiques grounded in documented thought-leader principles, plus controlled add/update/harvest/retire.",
+  "version": "0.3.0",
+  "description": "Query and curate a personal advisor knowledge base: critiques grounded in documented thought-leader principles, plus controlled setup/add/update/harvest/retire.",
   "author": {
     "name": "Adam Hope"
   },

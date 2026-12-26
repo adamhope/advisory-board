@@ -1,7 +1,9 @@
 {
   "name": "advisor-skills",
-  "owner": { "name": "Adam Hope" },
-  "description": "Adam's advisor skills as an installable Claude Code plugin.",
+  "owner": {
+    "name": "Adam Hope"
+  },
+  "description": "Advisor skills as an installable Claude Code plugin.",
   "plugins": [
     {
       "name": "advisor-skills",

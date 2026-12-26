@@ -19,7 +19,7 @@ another advisor's files.
    fold it into the closest principle instead. Never renumber or reuse
    IDs; never silently delete existing text unless correcting an error.
 3. Principles state the advisor's own point of view. *Apply* moves turn
-   it on Adam's work in general, never one engagement, client, or pitch.
+   it on the user's work in general, never one engagement, client, or pitch.
 4. Cite notes as `[[<note>]]` (optionally a timestamp). Keep each
    principle within the word budget; leave detail in the notes.
 5. Set each used note's `feeds_principles` to the IDs it informed.

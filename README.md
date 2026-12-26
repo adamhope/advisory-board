@@ -1,6 +1,6 @@
 # advisor-skills
 
-Claude Code plugin for Adam's advisor knowledge base. The skills stay
+Claude Code plugin for a personal advisor knowledge base. The skills stay
 small and portable; the knowledge, and the rules governing it
 (`CONVENTIONS.md`), live in the KB repo.
 
@@ -25,7 +25,7 @@ to `~/.config/advisors/home`, or export `ADVISORS_HOME`).
 
 After changing `kb.py`, the hooks, `CONVENTIONS.md` or
 `problem-types.yaml` in the KB, run `python3 -I
-skills/advisors-setup/scripts/setup.py sync --kb <KB>` so new KBs get
+skills/advisors-setup/scripts/setup.py sync --kb <KB> --owner '<name>'` so new KBs get
 them.
 
 After changing the skills: bump `version` in `.claude-plugin/plugin.json`,

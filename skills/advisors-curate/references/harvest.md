@@ -23,7 +23,7 @@ comes from `$ADVISORS_HOME` or `~/.config/advisors/home`.
 python3 -I <skill-dir>/scripts/harvest.py run "Chris Voss" [--limit N]
 ```
 
-To let Adam veto candidates before spending credit:
+To let the user veto candidates before spending credit:
 `search NAME --out meta.json`, then `synth meta.json --who NAME --out
 raw/`, then `notes <Slug> meta.json raw/`. Videos over two hours are
 synthesised in hour-long segments. Review `search` output before
@@ -54,7 +54,7 @@ to Google. `H=<skill-dir>/scripts/harvest.py`.
    coordinates.
 3. **One Gemini chat per video, one tab total.** Start each chat with
    the in-app sidebar "New chat" link (real click). Parallel tabs or
-   reloading gemini.google.com trigger a reCAPTCHA only Adam can tick,
+   reloading gemini.google.com trigger a reCAPTCHA only the user can tick,
    and once flagged any reload retriggers it.
 4. **Prompt:** `python3 -I $H prompt <URL> --who "<Name>"` prints the
    exact text, the same one the API route uses. Insert it with

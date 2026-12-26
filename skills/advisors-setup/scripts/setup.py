@@ -3,7 +3,7 @@
 
   setup.py new DIR --owner NAME [--deny TERM ...] [--set-home]   create a KB from the template
   setup.py connect DIR [--set-home]                               wire up an existing KB
-  setup.py sync --kb DIR [--check]                   refresh template from a KB
+  setup.py sync --kb DIR --owner NAME [--check]     refresh template from a KB
 
 The template's generic files (kb.py, hooks, CONVENTIONS.md, taxonomy) are
 copied from a working KB by `sync`, so the KB stays the source of truth.
@@ -102,10 +102,9 @@ def connect(args):
     sys.exit(status)
 
 
-def templated(src_kb, rel):
+def templated(src_kb, rel, owner):
     text = (src_kb / rel).read_text()
     if rel == 'CONVENTIONS.md':
-        owner = os.environ.get('KB_OWNER', 'Adam')
         text = text.replace(owner, OWNER)
     return text
 
@@ -114,7 +113,7 @@ def sync(args):
     src = Path(args.kb).expanduser().resolve()
     stale = []
     for rel in SYNCED:
-        want, dest = templated(src, rel), TEMPLATE / rel
+        want, dest = templated(src, rel, args.owner), TEMPLATE / rel
         if dest.exists() and dest.read_text() == want:
             continue
         stale.append(rel)
@@ -139,6 +138,7 @@ def main():
     c.add_argument('--set-home', action='store_true')
     s = sub.add_parser('sync')
     s.add_argument('--kb', required=True)
+    s.add_argument('--owner', required=True, help='owner name used in the KB\'s CONVENTIONS.md')
     s.add_argument('--check', action='store_true')
     args = p.parse_args()
     {'new': new, 'connect': connect, 'sync': sync}[args.cmd](args)

@@ -1,6 +1,6 @@
 ---
 name: advisors-setup
-description: Use when Adam wants to set up the advisor knowledge base on a machine — connect an existing KB (local path or git URL) or create a new, empty one from scratch — or when another advisors skill finds no KB configured.
+description: Use when the user wants to set up the advisor knowledge base on a machine — connect an existing KB (local path or git URL) or create a new, empty one from scratch — or when another advisors skill finds no KB configured.
 ---
 
 # Advisors Setup
@@ -14,10 +14,10 @@ needed. `S=<this skill's dir>/scripts/setup.py`; run it with
    ask whether to replace it before going further.
 2. Ask which route, unless the request says:
    - **Existing KB.** Get a path or git URL. For a URL, `git clone` it
-     to the location Adam chooses (default `~/Workspaces/Personal/Advisors`).
+     to the location the user chooses (default `~/Advisors`).
      Then `$S connect <dir> --set-home`. It enables the hooks, creates
      `.denylist` from the example if missing, and validates.
-   - **New KB.** Ask for the location and the owner's name (used in
+   - **New KB.** Ask for the location and the user's name (used in
      CONVENTIONS.md and the docs). Ask for client and employer names to
      block; they go only into the gitignored `.denylist`, never into a
      commit, doc, or reply. Then `$S new <dir> --owner '<name>' --deny
@@ -25,8 +25,8 @@ needed. `S=<this skill's dir>/scripts/setup.py`; run it with
      enables the hooks, builds, validates, and makes the first commit.
 3. If `.denylist` has no terms, ask for them and append them; an empty
    denylist only warns.
-4. Offer a remote for a new KB (`gh repo create --private`, or a URL Adam
-   gives); create or push only on a yes.
+4. Offer a remote for a new KB (`gh repo create --private`, or a URL the
+   user gives); create or push only on a yes.
 5. Report the KB path and validate result, then offer
    `/advisors-curate add <name>` to start adding advisors.
 
@@ -34,5 +34,6 @@ needed. `S=<this skill's dir>/scripts/setup.py`; run it with
 
 The template's generic files (`kb.py`, hooks, `CONVENTIONS.md`,
 `problem-types.yaml`) are copied from a working KB. After changing them
-in the KB, run `$S sync --kb <KB>` and commit the plugin. `$S sync --kb
-<KB> --check` exits 1 when the template is stale.
+in the KB, run `$S sync --kb <KB> --owner '<name>'` and commit the plugin, where
+`<name>` is the owner named in that KB's CONVENTIONS.md. Add `--check`
+to exit 1 when the template is stale.

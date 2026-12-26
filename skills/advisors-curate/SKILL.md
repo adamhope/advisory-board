@@ -1,6 +1,6 @@
 ---
 name: advisors-curate
-description: Use when Adam wants to change his advisor knowledge base — add a new advisor, update or refine an existing one from new material, harvest an advisor's talks into source notes, or retire/remove one.
+description: Use when the user wants to change their advisor knowledge base — add a new advisor, update or refine an existing one from new material, harvest an advisor's talks into source notes, or retire/remove one.
 ---
 
 # Advisors Curate
@@ -16,7 +16,7 @@ holds the procedure; the rules live in the KB.
    `$KB/CONVENTIONS.md`. Follow CONVENTIONS.md for every format,
    sourcing, cap, and privacy rule; don't restate or override it.
 3. After editing: `python3 -I $KB/scripts/kb.py build`, then
-   `python3 -I $KB/scripts/kb.py validate`. Fix every error. Show Adam
+   `python3 -I $KB/scripts/kb.py validate`. Fix every error. Show the user
    the diff, then commit straight to `main`, one advisor per commit,
    message per CONVENTIONS.md. The pre-commit hook validates the staged
    tree; for several advisors at once, follow the commit loop in
@@ -31,7 +31,7 @@ holds the procedure; the rules live in the KB.
   advisor's own words (talks, interviews, writing).
 - Before writing, re-read CONVENTIONS.md's Privacy section and Profile
   body rules: principles in the advisor's own point of view, *Apply*
-  moves for Adam's work in general, never one engagement or client.
+  moves for the user's work in general, never one engagement or client.
 - Write the profile per CONVENTIONS.md: 4-6 principles, `^p01` upward,
   every principle cited, each within the word budget.
 - Run the verify pass from `references/update.md` on the new profile
@@ -68,7 +68,7 @@ only; never edits principles. Suggest `update` afterwards.
 
 **`retire <name>`**
 Set `status: retired`. Hard delete (profile plus `sources/` folder) only
-when Adam explicitly asks for deletion; confirm first.
+when the user explicitly asks for deletion; confirm first.
 
 ## Report
 
