@@ -4,7 +4,7 @@ This is {{OWNER}}'s personal advisor knowledge base: thought-leader
 principles used to review and sharpen their own work (emails, documents,
 presentations, plans).
 
-The skills that use it live in the `advisor-skills` plugin (`advisors` to
+The skills that use it live in the `advisory-board` plugin (`advisors` to
 query, `advisors-curate` to change), pointed here by
 `~/.config/advisors/home`. This repo holds data and rules only.
 

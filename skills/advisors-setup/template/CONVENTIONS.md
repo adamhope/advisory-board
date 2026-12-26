@@ -1,6 +1,6 @@
 # Conventions
 
-Every content rule for this knowledge base. The `advisor-skills` plugin
+Every content rule for this knowledge base. The `advisory-board` plugin
 reads this file before writing anything; `scripts/kb.py validate`
 enforces the rules marked **[checked]**.
 

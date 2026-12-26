@@ -9,7 +9,7 @@ sharpening my own work: emails, documents, presentations, plans.
 - `manifest.yaml` — generated index the skills read first.
 - `scripts/kb.py` — rebuilds and validates the library before every commit.
 
-Skills (from the `advisor-skills` plugin):
+Skills (from the `advisory-board` plugin):
 
 ```
 /advisors review [--deep] [advisor, ...]: <content or file path>

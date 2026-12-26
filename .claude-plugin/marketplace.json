@@ -1,12 +1,12 @@
 {
-  "name": "advisor-skills",
+  "name": "advisory-board",
   "owner": {
     "name": "Adam Hope"
   },
-  "description": "Advisor skills as an installable Claude Code plugin.",
+  "description": "Advisory Board: a Claude Code plugin for reviews grounded in cited thought-leader principles.",
   "plugins": [
     {
-      "name": "advisor-skills",
+      "name": "advisory-board",
       "source": "./",
       "description": "Query and curate the advisor knowledge base."
     }

@@ -1,4 +1,4 @@
-# advisor-skills
+# Advisory Board
 
 A Claude Code plugin that reviews your writing and plans through the eyes
 of thought leaders you choose, using their documented principles instead
@@ -56,8 +56,8 @@ pyyaml`).
 In Claude Code:
 
 ```
-/plugin marketplace add adamhope/advisor-skills
-/plugin install advisor-skills@advisor-skills
+/plugin marketplace add adamhope/advisory-board
+/plugin install advisory-board@advisory-board
 ```
 
 Restart Claude Code, then run `/advisors-setup`. It creates your
@@ -106,7 +106,7 @@ directly.
 - `evals/` is maintainer tooling; see its README.
 - After changing the skills: bump `version` in
   `.claude-plugin/plugin.json`, add a CHANGELOG entry, commit, then
-  `/plugin marketplace update advisor-skills`.
+  `/plugin marketplace update advisory-board`.
 - Knowledge bases must have `manifest.yaml` `schema_version: 1`.
 
 Planned work is in [BACKLOG.md](BACKLOG.md). MIT licensed.

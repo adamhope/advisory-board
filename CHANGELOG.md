@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — 2026-12-26
+
+- Renamed from `advisor-skills` to `advisory-board`. Install with
+  `/plugin marketplace add adamhope/advisory-board` and
+  `/plugin install advisory-board@advisory-board`; skill names are
+  unchanged. Existing installs: remove the `advisor-skills` marketplace
+  and plugin, then install under the new name.
+
 ## 1.0.0 — 2026-12-26
 
 First shared release.
