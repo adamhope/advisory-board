@@ -25,8 +25,8 @@ holds the procedure; the rules live in the KB.
 ## Operations
 
 **`add <name> [source]`**
-- Duplicate check against manifest `name`s and `$KB/Advisors.md`;
-  existing advisor → switch to `update`.
+- Duplicate check against manifest `name`s; existing advisor →
+  switch to `update`.
 - Research: the given source first, else WebSearch/WebFetch for the
   advisor's own words (talks, interviews, writing).
 - Before writing, re-read CONVENTIONS.md's Privacy section and Profile
@@ -37,7 +37,6 @@ holds the procedure; the rules live in the KB.
 - Run the verify pass from `references/update.md` on the new profile
   before committing. Pick problem types from `problem-types.yaml`;
   add a new type there only if nothing fits.
-- Remove the name from `Advisors.md` if listed.
 - Offer `harvest` then `update` to deepen the profile.
 
 **`update <name...|all> [source]`**
@@ -54,7 +53,8 @@ In short:
   principle's *Apply* line instead.
 - Append new sources to frontmatter, bump `last_updated`, set each used
   note's `feeds_principles` to the IDs it informed. Adjust problem types
-  only if the material genuinely broadens the advisor.
+  only if the material genuinely broadens the advisor; add or revise a
+  type in `problem-types.yaml` when nothing fits.
 - Cite notes by link, `[[<note>]]`, and keep each principle within the
   word budget; detail stays in the notes.
 - If the profile has `legacy_uncited: true` and the material supports an
