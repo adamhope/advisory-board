@@ -27,8 +27,15 @@ needed. `S=<this skill's dir>/scripts/setup.py`; run it with
    denylist only warns.
 4. Offer a remote for a new KB (`gh repo create --private`, or a URL the
    user gives); create or push only on a yes.
-5. Report the KB path and validate result, then offer
-   `/advisors-curate add <name>` to start adding advisors.
+5. **Starter advisors (new KB).** An empty KB can't review anything, so
+   offer a starter set: ask what kinds of work the user wants help with,
+   map that to slugs in `problem-types.yaml`, and propose 3-5 well-known
+   advisors with published talks or writing who cover them, one line
+   each on why. Run `advisors-curate add` for each one accepted, one
+   commit per advisor. Skip if declined.
+6. Report the KB path, validate result, and advisors added, then point
+   to `/advisors review` and `/advisors-curate harvest <name>` to deepen
+   a profile.
 
 ## Keeping the template current
 

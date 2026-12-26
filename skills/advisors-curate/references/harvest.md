@@ -33,7 +33,9 @@ browser without asking.
 
 ## Chrome route (fallback)
 
-Uses the Gemini subscription instead of API credit. Needs `/chrome` run
+macOS only for now: it reads the clipboard with `pbpaste` (see
+BACKLOG.md in the plugin repo). Uses the Gemini subscription instead of
+API credit. Needs `/chrome` run
 in the session (not just the extension signed in) and Chrome signed in
 to Google. `H=<skill-dir>/scripts/harvest.py`.
 

@@ -1,5 +1,10 @@
 # Evals for the `advisors` skill
 
+Maintainer tooling. The cases route against the maintainer's own
+knowledge base (21 advisors); on another knowledge base the routing
+graders will fail. The unit tests in `tests/` are the checks for
+everyone.
+
 Eight drafts, each with one known flaw that a specific problem type should
 catch. Each case checks that the skill fired, that it routed to an advisor
 whose primary problem type fits (regex on the answer), that it names the

@@ -1,4 +1,4 @@
-# Problem-type taxonomy. Hand-edited; the routing table in
+# Problem-type taxonomy, maintained by advisors-curate; the routing table in
 # `Advisor Principles.md` and `manifest.yaml` are generated from this
 # plus profile frontmatter by `scripts/kb.py build`.
 - slug: comms-storytelling
