@@ -1,0 +1,4 @@
+# Copy to .denylist (gitignored). One client or employer name per line.
+# Matched case-insensitively as whole words in every .md outside sources/,
+# manifest.yaml, and commit messages.
+# Example Client Name

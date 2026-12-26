@@ -10,8 +10,8 @@ holds the procedure; the rules live in the KB.
 
 ## Every run
 
-1. `KB=${ADVISORS_HOME:-$(cat ~/.config/advisors/home)}`; if unset, ask
-   Adam and write the path to `~/.config/advisors/home`.
+1. `KB=${ADVISORS_HOME:-$(cat ~/.config/advisors/home)}`; if unset, run
+   the `advisors-setup` skill first.
 2. Read `$KB/manifest.yaml` (stop unless `schema_version: 1`) and
    `$KB/CONVENTIONS.md`. Follow CONVENTIONS.md for every format,
    sourcing, cap, and privacy rule; don't restate or override it.

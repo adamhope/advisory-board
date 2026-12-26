@@ -10,7 +10,7 @@ Read-only. Answers from the advisor knowledge base (KB); never writes to it.
 ## Locate the KB
 
 `KB=${ADVISORS_HOME:-$(cat ~/.config/advisors/home)}`, unless the request names the KB path explicitly (as eval cases do). If neither is set,
-ask Adam for the path and write it to `~/.config/advisors/home`. Read
+run the `advisors-setup` skill first. Read
 `$KB/manifest.yaml`; if `schema_version` isn't `1`, stop and say the
 plugin and KB are out of step.
 

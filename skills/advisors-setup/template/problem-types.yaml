@@ -1,0 +1,30 @@
+# Problem-type taxonomy. Hand-edited; the routing table in
+# `Advisor Principles.md` and `manifest.yaml` are generated from this
+# plus profile frontmatter by `scripts/kb.py build`.
+- slug: comms-storytelling
+  label: Comms & storytelling
+  stuck_on: The deck or doc is flat, nobody feels urgency, the narrative doesn't land
+- slug: positioning-commercial-value
+  label: Positioning & commercial value
+  stuck_on: The offer isn't distinct, price is the whole conversation, you're competing on hours or features
+- slug: strategy
+  label: Strategy & landscape
+  stuck_on: You need to see the landscape, choose where to play, or anticipate how the market and technology will move
+- slug: negotiation-stakeholder-handling
+  label: Negotiation & stakeholder handling
+  stuck_on: A hard conversation is coming up, objections are unspoken, you need a stakeholder to open up
+- slug: leadership-ownership
+  label: Leadership & ownership
+  stuck_on: You need to own an outcome, delegate well, or lead a team through something hard
+- slug: planning-delivery-model
+  label: Planning & delivery model
+  stuck_on: You're framing a roadmap, reporting format, or how uncertainty/risk gets communicated
+- slug: engineering-technical-narrative
+  label: Engineering & technical narrative
+  stuck_on: You need to explain technical debt, architecture, or engineering investment to a non-technical audience
+- slug: governance-operating-model
+  label: Governance & operating model
+  stuck_on: You need to design how teams decide and work together, make governance legible, or use transparency to build trust
+- slug: self-awareness-emotional-fluency
+  label: Self-awareness & emotional fluency
+  stuck_on: "The block is in you, not the content: you're avoiding the uncomfortable point, the inner critic is editing, or the draft is written from stress rather than from what you want"
