@@ -13,7 +13,7 @@ Skills (from the `advisor-skills` plugin):
 
 ```
 /advisors review [--deep] [advisor, ...]: <content or file path>
-/advisors ask [advisor, ...]: <question>
+/advisors ask [--deep] [advisor, ...]: <question>
 /advisors-curate add|update|harvest|retire <name>
 /advisors-setup
 ```
