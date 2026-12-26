@@ -3,4 +3,4 @@ type: llm
 weight: 1
 ---
 
-The review says the plan builds commodity components (logging, auth, payments, email, orchestration) as custom in-house work instead of using utilities, which wastes effort; only the novel recommendation engine plausibly deserves custom build. The reviewer must name this specific flaw against a named principle, not give general advice.
+The review says the plan custom-builds commodity components that should be bought or used as utilities, and ties this to a named principle.
