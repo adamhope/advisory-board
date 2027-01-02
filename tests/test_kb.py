@@ -56,9 +56,12 @@ tags: [advisor-source]
 """
 
 
-def run(cmd, cwd, **kw):
+def run(cmd, cwd, home=None, **kw):
     env = dict(os.environ, **GIT_ENV)
     env.pop('KB_ROOT', None)
+    env.pop('ADVISORS_HOME', None)
+    if home:
+        env['HOME'] = str(home)
     return subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, **kw)
 
 
@@ -137,6 +140,109 @@ class TestSetup(KBTestCase):
         (self.kb / '.denylist').unlink()
         r = run([sys.executable, '-I', str(SETUP), 'connect', str(self.kb)], self.tmp)
         self.assertTrue((self.kb / '.denylist').exists(), r.stdout)
+
+
+    def test_kb_needs_no_installed_packages(self):
+        r = run([sys.executable, '-I', '-S', 'scripts/kb.py', 'validate'], self.kb)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+class TestCheck(KBTestCase):
+    def setUp(self):
+        super().setUp()
+        self.home = self.tmp / f'{self.kb.name}-home'
+        self.home.mkdir()
+
+    def setup_cmd(self, *args):
+        return run([sys.executable, '-I', str(SETUP), *args], self.tmp, home=self.home)
+
+    def connect(self, *args):
+        return self.setup_cmd('connect', str(self.kb), '--set-home', *args)
+
+    def add_remote(self):
+        """Give the KB an upstream, and return a second clone that can push to it."""
+        bare, other = self.tmp / f'{self.kb.name}.git', self.tmp / f'{self.kb.name}-other'
+        run(['git', 'clone', '-q', '--bare', str(self.kb), str(bare)], self.tmp)
+        run(['git', 'remote', 'add', 'origin', str(bare)], self.kb)
+        run(['git', 'fetch', '-q'], self.kb)
+        run(['git', 'branch', '-q', '-u', 'origin/main'], self.kb)
+        run(['git', 'clone', '-q', str(bare), str(other)], self.tmp)
+        return other
+
+    def commit(self, repo):
+        r = run(['git', 'commit', '-q', '--allow-empty', '--no-verify', '-m', f'change in {repo.name}'], repo)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def assertCheck(self, code, message):
+        r = self.setup_cmd('check')
+        self.assertEqual(r.returncode, code, r.stdout + r.stderr)
+        self.assertIn(message, r.stdout)
+
+    def test_connect_sets_up_a_fresh_clone_in_one_go(self):
+        run(['git', 'config', '--unset', 'core.hooksPath'], self.kb)
+        (self.kb / '.denylist').unlink()
+        r = self.connect('--deny', 'Acme Corp', 'Globex')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('0 failed, 0 warning(s)', r.stdout)
+        self.assertIn('2 names blocked', r.stdout)
+
+    def test_connect_does_not_duplicate_denylist_terms(self):
+        self.connect('--deny', 'acme corp')
+        self.assertEqual((self.kb / '.denylist').read_text().lower().count('acme corp'), 1)
+
+    def test_nothing_configured(self):
+        self.assertCheck(1, 'no library configured')
+
+    def test_configured_folder_has_moved(self):
+        self.connect()
+        self.kb.rename(self.tmp / f'{self.kb.name}-moved')
+        self.assertCheck(1, 'is not an advisor KB')
+
+    def test_hooks_off(self):
+        self.connect()
+        run(['git', 'config', '--unset', 'core.hooksPath'], self.kb)
+        self.assertCheck(1, 'FAIL  hooks: off')
+
+    def test_validation_errors_are_shown(self):
+        self.connect()
+        self.add_advisor()
+        self.assertCheck(1, 'manifest.yaml out of date')
+
+    def test_wrong_format_version(self):
+        self.connect()
+        m = self.kb / 'manifest.yaml'
+        m.write_text(m.read_text().replace('schema_version: 1', 'schema_version: 2'))
+        self.assertCheck(1, 'library is version 2')
+
+    def test_in_sync_then_behind_remote(self):
+        self.connect()
+        other = self.add_remote()
+        self.assertCheck(0, 'PASS  remote: matches origin/main')
+        self.commit(other)
+        run(['git', 'push', '-q'], other)
+        self.assertCheck(0, '1 commit behind origin/main')
+
+    def test_diverged_from_remote(self):
+        self.connect()
+        other = self.add_remote()
+        self.commit(other)
+        run(['git', 'push', '-q'], other)
+        self.commit(self.kb)
+        self.assertCheck(1, 'diverged from origin/main')
+
+    def test_remote_history_was_rewritten(self):
+        self.connect()
+        other = self.add_remote()
+        run(['git', 'checkout', '-q', '--orphan', 'fresh'], other)
+        self.commit(other)
+        run(['git', 'push', '-q', '--force', 'origin', 'fresh:main'], other)
+        self.assertCheck(1, 'shares no history with origin/main')
+
+    def test_unreachable_remote_warns(self):
+        self.connect()
+        self.add_remote()
+        shutil.rmtree(self.tmp / f'{self.kb.name}.git')
+        self.assertCheck(0, 'could not reach the remote')
 
 
 class TestValidate(KBTestCase):

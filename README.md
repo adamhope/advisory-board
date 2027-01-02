@@ -37,8 +37,8 @@ An excerpt of the answer:
 
 ## Skills
 
-- **`advisors`** — `review [--deep] [advisor, ...]: <text or file>` or
-  `ask [--deep] [advisor, ...]: <question>`. Picks advisors by the kind
+- **`advisors`** — `review [--deep] [advisor, ...]: <text or file>`,
+  `ask [--deep] [advisor, ...]: <question>`, or `list`. Picks advisors by the kind
   of problem, or uses the ones you name. `--deep` also reads the source
   notes behind each principle. Read-only.
 - **`advisors-curate`** — `add <name>`, `update <name...|all>`,
@@ -46,12 +46,13 @@ An excerpt of the answer:
   principles, turns their talks and posts into source notes, and checks
   every change against the knowledge base's rules before committing.
 - **`advisors-setup`** — connects an existing knowledge base or creates
-  a new one, and offers a starter set of advisors.
+  a new one, and offers a starter set of advisors. `check` reports what's
+  wrong with a setup and how to fix each problem.
 
 ## Quick start
 
-Requirements: Claude Code, git, Python 3 with PyYAML (`pip install
-pyyaml`).
+Requirements: Claude Code, git, Python 3.9 or later. Nothing else
+to install.
 
 In Claude Code:
 
@@ -100,7 +101,7 @@ directly.
 - `python3 -m unittest discover tests` runs the template, `kb.py` and
   `setup.py` tests; CI runs them on every push.
 - The template's generic files come from a working knowledge base. After
-  changing `kb.py`, the hooks, `CONVENTIONS.md` or `problem-types.yaml`
+  changing `kb.py`, `scripts/_vendor`, the hooks, `CONVENTIONS.md` or `problem-types.yaml`
   there, run `python3 -I skills/advisors-setup/scripts/setup.py sync --kb
   <KB> --owner '<name>'`.
 - `evals/` is maintainer tooling; see its README.
@@ -109,4 +110,5 @@ directly.
   `/plugin marketplace update advisory-board`.
 - Knowledge bases must have `manifest.yaml` `schema_version: 1`.
 
-Planned work is in [BACKLOG.md](BACKLOG.md). MIT licensed.
+Planned work is in [BACKLOG.md](BACKLOG.md). MIT licensed;
+the bundled PyYAML is MIT licensed too (see its `LICENSE`).

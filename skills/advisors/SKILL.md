@@ -1,6 +1,6 @@
 ---
 name: advisors
-description: Use when the user wants feedback on something they've written (an email, doc, deck, plan) from their advisors, or asks what an advisor would say about a situation — answers grounded in the documented principles in their advisor knowledge base, not generic advice.
+description: Use when the user wants feedback on something they've written (an email, doc, deck, plan) from their advisors, asks what an advisor would say about a situation, or asks who their advisors are — answers grounded in the documented principles in their advisor knowledge base, not generic advice.
 ---
 
 # Advisors
@@ -12,14 +12,26 @@ Read-only. Answers from the advisor knowledge base (KB); never writes to it.
 `KB=${ADVISORS_HOME:-$(cat ~/.config/advisors/home)}`, unless the request names the KB path explicitly (as eval cases do). If neither is set,
 run the `advisors-setup` skill first. Read
 `$KB/manifest.yaml`; if `schema_version` isn't `1`, stop and say the
-plugin and KB are out of step.
+plugin and KB are out of step. If the KB is missing or unreadable, run
+`advisors-setup` with `check`.
 
 ## Input
 
 - `review [--deep] [advisor, ...]: <file path or pasted text>`
 - `ask [--deep] [advisor, ...]: <question or situation>`
+- `list [problem type]` — who the advisors are
 
-No mode given: content to critique is a review, a question is an ask.
+No mode given: content to critique is a review, a question is an ask,
+"who are my advisors" is a list.
+
+## List
+
+Answer from `manifest.yaml` alone; load no profiles. One table row per
+problem type, in manifest order: its label, then its primary advisors,
+then secondary ones marked as such. Start with the number of active
+advisors; name any retired ones in a line below. With a problem type,
+show only that row plus each advisor's principle names. Skip the
+procedure below.
 
 ## Procedure
 

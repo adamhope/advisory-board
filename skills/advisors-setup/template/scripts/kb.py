@@ -20,7 +20,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-import yaml
+# PyYAML 6.0.3 (MIT) is bundled, so the KB needs nothing but Python itself.
+sys.path.insert(0, str(Path(__file__).resolve().parent / '_vendor'))
+import yaml  # noqa: E402
 
 ROOT = Path(os.environ.get('KB_ROOT') or Path(__file__).resolve().parent.parent)
 REPO = Path(__file__).resolve().parent.parent
